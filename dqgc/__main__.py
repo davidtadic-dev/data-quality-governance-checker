@@ -2,6 +2,8 @@ from dqgc.io import load_csv
 from dqgc.checks_missing import MissingValuesCheck
 from dqgc.reporting import render_html_report
 from dqgc.checks_duplicates import DuplicateRowsCheck
+from dqgc.checks_dates import DateParseCheck
+
 
 
 def main():
@@ -10,6 +12,7 @@ def main():
     checks = [
         MissingValuesCheck(),
         DuplicateRowsCheck(subset=["id"]),
+        DateParseCheck(column="signup_date", fmt="%Y-%m-%d"),
     ]
 
     findings = []
