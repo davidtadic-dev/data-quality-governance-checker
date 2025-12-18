@@ -1,5 +1,7 @@
 from dqgc.io import load_csv
 from dqgc.checks_missing import MissingValuesCheck
+from dqgc.reporting import render_html_report
+from dqgc.checks_duplicates import DuplicateRowsCheck
 
 
 def main():
@@ -7,6 +9,7 @@ def main():
 
     checks = [
         MissingValuesCheck(),
+        DuplicateRowsCheck(subset=["id"]),
     ]
 
     findings = []
@@ -16,6 +19,13 @@ def main():
     print("Findings:")
     for f in findings:
         print(f"- [{f.severity}] {f.title}")
+
+    out = render_html_report(
+        findings=findings,
+        template_path="reports/report_template.html",
+        out_path="reports/report.html",
+    )
+    print(f"\nHTML report written to: {out}")
 
 
 if __name__ == "__main__":
